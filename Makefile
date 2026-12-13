@@ -6,7 +6,7 @@ run:
 	flutter pub get && flutter run
 
 build:
-	flutter pub get && flutter build apk --release
+	flutter pub get && flutter build apk --release --target-platform android-arm64
 
 test:
 	flutter analyze && flutter test
@@ -16,7 +16,7 @@ test:
 # flutter drive uninstalls the app when it ends, so the release build is put back after.
 perf:
 	-flutter drive --profile --no-dds --driver=test_driver/perf_driver.dart --target=integration_test/scroll_perf_test.dart
-	flutter build apk --release && adb install -r build/app/outputs/flutter-apk/app-release.apk
+	flutter build apk --release --target-platform android-arm64 && adb install -r build/app/outputs/flutter-apk/app-release.apk
 
 # Launcher icon: assets/icon/*.svg -> *-1024.png -> mipmaps.
 icon:
